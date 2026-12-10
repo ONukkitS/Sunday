@@ -356,11 +356,11 @@ public class BinaryStream {
     }
 
     public long getEntityId() {
-        return this.getVarInt();
+        return this.getVarLong();
     }
 
     public void putEntityId(int v) {
-        this.putVarInt(v);
+        this.putVarLong(v);
     }
 
     public long getVarLong() {
