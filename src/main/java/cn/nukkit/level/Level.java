@@ -2496,7 +2496,7 @@ public class Level implements ChunkManager, Metadatable {
                 this.timings.syncChunkSendPrepareTimer.startTiming();
                 AsyncTask task = this.provider.requestChunkTask(x, z);
                 if (task != null) {
-                    this.server.getScheduler().scheduleAsyncTask(task);
+                    this.server.getScheduler().scheduleAsyncTask(null, task);
                 }
                 this.timings.syncChunkSendPrepareTimer.stopTiming();
             }
@@ -2613,7 +2613,7 @@ public class Level implements ChunkManager, Metadatable {
 
         if (!chunk.isLightPopulated() && chunk.isPopulated()
                 && (boolean) this.getServer().getConfig("chunk-ticking.light-updates", false)) {
-            this.getServer().getScheduler().scheduleAsyncTask(new LightPopulationTask(this, chunk));
+            this.getServer().getScheduler().scheduleAsyncTask(null, new LightPopulationTask(this, chunk));
         }
 
         if (this.isChunkInUse(x, z)) {
@@ -2858,7 +2858,7 @@ public class Level implements ChunkManager, Metadatable {
                     }
 
                     PopulationTask task = new PopulationTask(this, chunk);
-                    this.server.getScheduler().scheduleAsyncTask(task);
+                    this.server.getScheduler().scheduleAsyncTask(null ,task);
                 }
             }
             Timings.populationTimer.stopTiming();
@@ -2882,7 +2882,7 @@ public class Level implements ChunkManager, Metadatable {
             Timings.generationTimer.startTiming();
             this.chunkGenerationQueue.put(index, true);
             GenerationTask task = new GenerationTask(this, this.getChunk(x, z, true));
-            this.server.getScheduler().scheduleAsyncTask(task);
+            this.server.getScheduler().scheduleAsyncTask(null, task);
             Timings.generationTimer.stopTiming();
         }
     }

@@ -31,7 +31,7 @@ public class Nukkit {
     public final static String NUKKIT = "Sunday";
     public final static String VERSION = "1.0.0.dev";
     public final static String API_VERSION = ProtocolInfo.MINECRAFT_VERSION_NETWORK;
-    public final static String CODENAME = "Hiyori";
+    public final static String CODENAME = "ひより(Hiyori)";
 
     public final static String PATH = System.getProperty("user.dir") + "/";
     public final static String DATA_PATH = System.getProperty("user.dir") + "/";
@@ -41,7 +41,7 @@ public class Nukkit {
     public static boolean shortTitle = false;
     public static int DEBUG = 1;
 
-    public static void main(String[] args) {
+    public static void main(final String[] args) {
 
         //Shorter title for windows 8/2012
         String osName = System.getProperty("os.name").toLowerCase();

@@ -29,6 +29,7 @@ import cn.nukkit.level.Position;
 import cn.nukkit.level.format.LevelProvider;
 import cn.nukkit.level.format.LevelProviderManager;
 import cn.nukkit.level.format.anvil.Anvil;
+import cn.nukkit.level.format.anvil.PMAnvil;
 import cn.nukkit.level.format.leveldb.LevelDB;
 import cn.nukkit.level.format.mcregion.McRegion;
 import cn.nukkit.level.generator.*;
@@ -217,8 +218,6 @@ public class Server {
         this.console = new CommandReader();
         //todo: VersionString 现在不必要
 
-        this.about();
-
         if (!new File(this.dataPath + "nukkit.yml").exists()) {
             this.getLogger().info(TextFormat.GREEN + "Welcome! Please choose a language first!");
             try {
@@ -254,6 +253,7 @@ public class Server {
         }
 
         this.console.start();
+        this.about();
 
         this.logger.info("Loading " + TextFormat.GREEN + "nukkit.yml" + TextFormat.WHITE + "...");
         this.config = new Config(this.dataPath + "nukkit.yml", Config.YAML);
@@ -393,6 +393,7 @@ public class Server {
 
         LevelProviderManager.addProvider(this, Anvil.class);
         LevelProviderManager.addProvider(this, McRegion.class);
+        LevelProviderManager.addProvider(this, PMAnvil.class);
         LevelProviderManager.addProvider(this, LevelDB.class);
 
         Generator.addGenerator(Flat.class, "flat", Generator.TYPE_FLAT);
@@ -1105,6 +1106,10 @@ public class Server {
         this.getLogger().info(" #####  #   #  # # #  #   # #####    #");
         this.getLogger().info("     #  #   #  #  ##  #   # #   #    #");
         this.getLogger().info(" #####  #####  #   #  ####  #   #    #");
+        this.getLogger().info("");
+        this.getLogger().info(" Version: " + getNukkitVersion() + " (codename \"" + getCodename() + "\")");
+        this.getLogger().info(" Client Version: " + getVersion());
+        this.getLogger().info(" Project: https://github.com/ONukkitS/Sunday");
         this.getLogger().info("");
     }
 
