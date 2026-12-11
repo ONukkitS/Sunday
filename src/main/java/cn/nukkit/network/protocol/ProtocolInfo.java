@@ -1,5 +1,9 @@
 package cn.nukkit.network.protocol;
 
+import com.google.common.primitives.Ints;
+
+import java.util.List;
+
 /**
  * author: MagicDroidX & iNevet
  * Nukkit Project
@@ -10,6 +14,10 @@ public interface ProtocolInfo {
      * Actual Minecraft: PE protocol version
      */
     byte CURRENT_PROTOCOL = Integer.valueOf("113").byteValue(); //plugins can change it
+
+    List<Integer> SUPPORTED_PROTOCOL = Ints.asList(
+            110, 111, 112, CURRENT_PROTOCOL
+    );
 
     String MINECRAFT_VERSION_NETWORK = "1.1.5";
     String MINECRAFT_VERSION = "v" + MINECRAFT_VERSION_NETWORK;
