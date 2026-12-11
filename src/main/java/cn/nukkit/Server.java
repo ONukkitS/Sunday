@@ -401,7 +401,10 @@ public class Server {
         Generator.addGenerator(Normal.class, "default", Generator.TYPE_INFINITE);
         Generator.addGenerator(Nether.class, "nether", Generator.TYPE_NETHER);
         Generator.addGenerator(End.class, "end", Generator.TYPE_THE_END);
-        //todo: add old generator and hell generator
+        Generator.addGenerator(Void.class, "void", Generator.TYPE_VOID);
+
+        //todo: OldGenerator is a Testing Generator
+        Generator.addGenerator(Old.class, "old", Generator.TYPE_OLD);
 
         for (String name : ((Map<String, Object>) this.getConfig("worlds", new HashMap<>())).keySet()) {
             if (!this.loadLevel(name)) {

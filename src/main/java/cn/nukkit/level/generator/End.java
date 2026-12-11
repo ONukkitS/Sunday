@@ -57,6 +57,7 @@ public class End extends Generator{
     }
 
     public End() {
+        this(new HashMap<>());
     }
 
     public End(Map<String, Object> options) {
