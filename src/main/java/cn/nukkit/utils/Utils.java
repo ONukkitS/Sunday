@@ -7,6 +7,7 @@ import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 
 /**
  * author: MagicDroidX
@@ -189,5 +190,40 @@ public class Utils {
 
     public static int toInt(Object number) {
         return (int) Math.round((double) number);
+    }
+
+    /**
+     * Get a random int
+     *
+     * @param min minimum value
+     * @param max maximum value
+     * @return random int between min and max
+     */
+    public static int rand(int min, int max) {
+        if (min == max) {
+            return max;
+        }
+        return ThreadLocalRandom.current().nextInt(max + 1 - min) + min;
+    }
+
+    /**
+     * Get a random double
+     *
+     * @param min minimum value
+     * @param max maximum value
+     * @return random double between min and max
+     */
+    public static double rand(double min, double max) {
+        if (min == max) {
+            return max;
+        }
+        return min + ThreadLocalRandom.current().nextDouble() * (max-min);
+    }
+
+    public static float rand(float min, float max) {
+        if (min == max) {
+            return max;
+        }
+        return min + (float) Math.random() * (max-min);
     }
 }

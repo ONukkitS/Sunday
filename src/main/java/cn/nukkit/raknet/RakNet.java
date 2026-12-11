@@ -22,7 +22,6 @@ public abstract class RakNet {
 
     public static final byte FLAG_NEED_ACK = 0b00001000;
 
-    public static final byte PACKET_PING = 0x0a;
     /*
      * ENCAPSULATED payload:
      * byte (identifier length)
