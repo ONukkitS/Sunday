@@ -26,7 +26,7 @@
         <dependency>
             <groupId>net.daporkchop.lib</groupId>
             <artifactId>full</artifactId>
-            <version>0.5.5-SNAPSHOT</version>
+            <version>0.5.6-SNAPSHOT</version>
             <exclusions>
                 <exclusion>
                     <groupId>com.google.guava</groupId>
