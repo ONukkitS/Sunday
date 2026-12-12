@@ -193,6 +193,20 @@ public class Server {
 
     private Thread currentThread;
 
+    /* ====== AdvancedConfig ====== */
+    public Config advancedConfig = null;
+    // dimension
+    private boolean netherEnabled = false;
+    private String netherName = "nether";
+    private Level netherLevel = null;
+    private boolean endEnabled = false;
+    private String endName = "the_end";
+    private Level endLevel = null;
+    // player
+    private boolean keepInventory = false;
+    private boolean keepExperience = false;
+    /* ====== AdvancedConfig ====== */
+
     Server(MainLogger logger, final String filePath, String dataPath, String pluginPath) {
         Preconditions.checkState(instance == null, "Already initialized!");
         currentThread = Thread.currentThread(); // Saves the current thread instance as a reference, used in Server#isPrimaryThread()
@@ -218,7 +232,7 @@ public class Server {
         this.console = new CommandReader();
         //todo: VersionString 现在不必要
 
-        if (!new File(this.dataPath + "nukkit.yml").exists()) {
+        if (!new File(this.dataPath + "nukkit.yml").exists() && !new File(this.dataPath + "sunday.yml").exists()) {
             this.getLogger().info(TextFormat.GREEN + "Welcome! Please choose a language first!");
             try {
                 String[] lines = Utils.readFile(this.getClass().getClassLoader().getResourceAsStream("lang/language.list")).split("\n");
@@ -240,12 +254,15 @@ public class Server {
             }
 
             InputStream advacedConf = this.getClass().getClassLoader().getResourceAsStream("lang/" + language + "/nukkit.yml");
-            if (advacedConf == null) {
+            InputStream sundayConf = this.getClass().getClassLoader().getResourceAsStream("lang/" + language + "/sunday.yml");
+            if (advacedConf == null && sundayConf == null) {
                 advacedConf = this.getClass().getClassLoader().getResourceAsStream("lang/" + fallback + "/nukkit.yml");
+                sundayConf = this.getClass().getClassLoader().getResourceAsStream("lang/" + fallback + "/sunday.yml");
             }
 
             try {
                 Utils.writeFile(this.dataPath + "nukkit.yml", advacedConf);
+                Utils.writeFile(this.dataPath + "sunday.yml", sundayConf);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -257,6 +274,10 @@ public class Server {
 
         this.logger.info("Loading " + TextFormat.GREEN + "nukkit.yml" + TextFormat.WHITE + "...");
         this.config = new Config(this.dataPath + "nukkit.yml", Config.YAML);
+
+        this.logger.info("Loading " + TextFormat.GREEN + "sunday.yml" + TextFormat.WHITE + "...");
+        this.advancedConfig = new Config(this.dataPath + "sunday.yml", Config.YAML);
+        this.loadAdvancedConfig();
 
         this.logger.info("Loading " + TextFormat.GREEN + "server properties" + TextFormat.WHITE + "...");
         this.properties = new Config(this.dataPath + "server.properties", Config.PROPERTIES, new ConfigSection() {
@@ -463,6 +484,20 @@ public class Server {
             return;
         }
 
+        if (this.netherEnabled) {
+            if (!this.loadLevel(this.netherName)) {
+                this.generateLevel(this.netherName, System.currentTimeMillis(), Generator.getGenerator("nether"));
+            }
+            this.netherLevel = this.getLevelByName(this.netherName);
+        }
+
+        if (this.endEnabled) {
+            if (!this.loadLevel(this.endName)) {
+                this.generateLevel(this.endName, System.currentTimeMillis(), Generator.getGenerator("end"));
+            }
+            this.endLevel = this.getLevelByName(this.endName);
+        }
+
         if ((int) this.getConfig("ticks-per.autosave", 6000) > 0) {
             this.autoSaveTicks = (int) this.getConfig("ticks-per.autosave", 6000);
         }
@@ -470,6 +505,13 @@ public class Server {
         this.enablePlugins(PluginLoadOrder.POSTWORLD);
 
         this.start();
+    }
+
+    public void loadAdvancedConfig() {
+        this.netherEnabled = this.advancedConfig.getBoolean("dimension.nether.enable", false);
+        this.netherName = this.advancedConfig.getString("dimension.nether.world-name", "nether");
+        this.endEnabled = this.advancedConfig.getBoolean("dimension.end.enable", false);
+        this.endName = this.advancedConfig.getString("dimension.end.world-name", "the_end");
     }
 
     public int broadcastMessage(String message) {

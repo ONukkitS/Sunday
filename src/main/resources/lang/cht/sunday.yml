@@ -1,0 +1,11 @@
+dimension:
+  nether:
+    enable: false
+    world-name: "nether"
+  end:
+    enable: false
+    world-name: "the_end"
+
+player:
+  keep-inventory: false
+  keep-experience: false

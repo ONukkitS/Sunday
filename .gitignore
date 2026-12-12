@@ -36,6 +36,7 @@ hs_err_pid*
 banned-ips.json
 banned-players.json
 /nukkit.yml
+/sunday.yml
 ops.txt
 server.log
 server.properties
