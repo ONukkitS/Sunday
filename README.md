@@ -7,7 +7,6 @@ based [Nukkit](https://github.com/Nukkit/Nukkit/tree/eed04a56df21ce5158087bafa82
 
 ## update
 
------------------------------
 
 ```
 1. add End, Void and Old Generator
