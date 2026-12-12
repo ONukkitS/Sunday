@@ -1,6 +1,8 @@
 package cn.nukkit.resourcepacks;
 
 import cn.nukkit.Server;
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 import java.io.File;
@@ -31,9 +33,10 @@ public class ZippedResourcePack extends AbstractResourcePack {
                 throw new IllegalArgumentException(Server.getInstance().getLanguage()
                         .translateString("nukkit.resources.zip.no-manifest"));
             } else {
-                this.manifest = new JsonParser()
-                        .parse(new InputStreamReader(zip.getInputStream(entry), StandardCharsets.UTF_8))
-                        .getAsJsonObject();
+                this.manifest = new Gson().fromJson(
+                        new InputStreamReader(zip.getInputStream(entry), StandardCharsets.UTF_8),
+                        JsonObject.class
+                );
             }
         } catch (IOException e) {
             Server.getInstance().getLogger().logException(e);

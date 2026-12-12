@@ -7,9 +7,9 @@ based [Nukkit](https://github.com/Nukkit/Nukkit/tree/eed04a56df21ce5158087bafa82
 
 ## update
 
-
 ```
 1. add End, Void and Old Generator
 2. fixed AnimatePacket
 3. add ServerToClientHandshakePacket, ClientToServerHandshakePacket and CameraPacket
+4. Update deprecated syntax
 ```

@@ -8,14 +8,14 @@ import cn.nukkit.math.Vector3;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Void extends Generator {
+public class VoidGenerator extends Generator {
     private ChunkManager level;
 
-    public Void() {
+    public VoidGenerator() {
         this(new HashMap<>());
     }
 
-    public Void(Map<String, Object> options) {
+    public VoidGenerator(Map<String, Object> options) {
     }
 
     @Override
