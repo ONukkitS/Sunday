@@ -203,8 +203,8 @@ public class Server {
     private String endName = "the_end";
     private Level endLevel = null;
     // player
-    private boolean keepInventory = false;
-    private boolean keepExperience = false;
+    public boolean keepInventory = false;
+    public boolean keepExperience = false;
     /* ====== AdvancedConfig ====== */
 
     Server(MainLogger logger, final String filePath, String dataPath, String pluginPath) {
@@ -512,6 +512,8 @@ public class Server {
         this.netherName = this.advancedConfig.getString("dimension.nether.world-name", "nether");
         this.endEnabled = this.advancedConfig.getBoolean("dimension.end.enable", false);
         this.endName = this.advancedConfig.getString("dimension.end.world-name", "the_end");
+        this.keepInventory = this.advancedConfig.getBoolean("player.keep-inventory", false);
+        this.keepExperience = this.advancedConfig.getBoolean("player.keep-experience", false);
     }
 
     public int broadcastMessage(String message) {

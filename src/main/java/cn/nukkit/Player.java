@@ -4215,9 +4215,12 @@ public class Player extends EntityHuman implements CommandSender, InventoryHolde
         this.scheduleUpdate();
 
         PlayerDeathEvent ev = new PlayerDeathEvent(this, this.getDrops(), new TranslationContainer(message, params.stream().toArray(String[]::new)), this.getExperienceLevel());
+        ev.setKeepInventory(this.server.keepInventory);
+        ev.setKeepExperience(this.server.keepExperience);
 
-        ev.setKeepExperience(this.level.gameRules.getBoolean("keepInventory"));
-        ev.setKeepInventory(ev.getKeepExperience());
+        // Todo: 如果你开的是小游戏服或者其他服务器可以把注释删掉再把前面两个注释了
+        //ev.setKeepExperience(this.level.gameRules.getBoolean("keepInventory"));
+        //ev.setKeepInventory(ev.getKeepExperience());
         this.server.getPluginManager().callEvent(ev);
 
         if (!ev.getKeepInventory() && this.level.getGameRules().getBoolean("doEntityDrops")) {
