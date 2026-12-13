@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<project name="sunday-script" default="build" basedir=".">
+    <!-- 我不想写那么多sh脚本所以搞了个ant脚本 -->
+    <target name="clean">
+        <delete dir="logs" />
+        <delete dir="players" />
+        <delete dir="plugins" />
+        <delete dir="resource_packs" />
+        <delete dir="worlds" />
+        <delete file="banned-ips.json" />
+        <delete file="banned-players.json" />
+        <delete file="recipes.json" />
+        <delete file="nukkit.yml" />
+        <delete file="sunday.yml" />
+        <delete file="server.properties" />
+        <delete file="server.log" />
+        <delete file="ops.txt" />
+        <delete file="white-list.txt" />
+        <!-- 清理构建残余 -->
+    </target>
+
+    <target name="build">
+        <!-- Unix or Unix like -->
+        <exec executable="./mvnw" osfamily="unix" failonerror="true" />
+
+        <!-- Windows NT -->
+        <exec executable="mvnw.bat" osfamily="windows" failonerror="true" />
+    </target>
+</project>

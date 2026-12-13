@@ -17,3 +17,5 @@ based [Nukkit](https://github.com/Nukkit/Nukkit/tree/eed04a56df21ce5158087bafa82
 ### Read
 
 请自行编译, 我们不提供Jar
+
+build.xml只是我不想让根目录那么多sh文件写的ant小脚本
