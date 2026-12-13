@@ -13,7 +13,7 @@ nukkit-loader/build/*
 .mtj.tmp/
 
 # Package Files #
-#*.jar
+*.jar
 *.war
 *.ear
 
@@ -31,6 +31,9 @@ hs_err_pid*
 .project
 .settings
 .settings/*
+
+# mvn
+!.mvn/wrapper/maven-wrapper.jar
 
 # Generated files
 banned-ips.json

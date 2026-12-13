@@ -45,7 +45,7 @@ public class BlockEnderChest extends BlockTransparent {
 
     @Override
     public String getName() {
-        return "Chest";
+        return "Ender Chest";
     }
 
     @Override
