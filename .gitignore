@@ -32,8 +32,9 @@ hs_err_pid*
 .settings
 .settings/*
 
-# mvn
+# mvn and ant
 !.mvn/wrapper/maven-wrapper.jar
+backup/
 
 # Generated files
 banned-ips.json

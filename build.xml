@@ -2,6 +2,7 @@
 <project name="sunday-script" default="build" basedir=".">
     <!-- 我不想写那么多sh脚本所以搞了个ant脚本 -->
     <target name="clean">
+        <!-- 清理你在IDE测试Nukkit的时候生成的文件和目录 -->
         <delete dir="logs" />
         <delete dir="players" />
         <delete dir="plugins" />
@@ -17,6 +18,7 @@
         <delete file="ops.txt" />
         <delete file="white-list.txt" />
         <!-- 清理构建残余 -->
+        <delete dir="target" />
     </target>
 
     <target name="build">
@@ -26,4 +28,21 @@
         <!-- Windows NT -->
         <exec executable="mvnw.bat" osfamily="windows" failonerror="true" />
     </target>
+
+    <target name="backup">
+        <copy todir="backup" overwrite="true">
+            <fileset dir="src">
+                <exclude name="**/*.class" />
+                <exclude name="**/.git/**" />
+            </fileset>
+        </copy>
+    </target>
+
+    <target name="rollback">
+        <delete dir="src"/>
+        <sync todir="src">
+            <fileset dir="backup"/>
+        </sync>
+    </target>
+
 </project>
