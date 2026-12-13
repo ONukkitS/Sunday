@@ -1,9 +1,12 @@
 package cn.nukkit.block;
 
 import cn.nukkit.item.ItemTool;
-import cn.nukkit.utils.BlockColor;
 
 public class BlockShulkerBox extends BlockTransparent {
+
+    public BlockShulkerBox() {
+        this(0);
+    }
 
     @Override
     public int getId() {
