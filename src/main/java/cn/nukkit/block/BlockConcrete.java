@@ -7,6 +7,24 @@ import cn.nukkit.item.ItemTool;
  * Created by CreeperFace on 2.6.2017.
  */
 public class BlockConcrete extends BlockSolid {
+    private static final String[] CONCRETE_NAMES = {
+            "White Concrete",       // 0
+            "Orange Concrete",      // 1
+            "Magenta Concrete",     // 2
+            "Light Blue Concrete",  // 3
+            "Yellow Concrete",      // 4
+            "Lime Concrete",        // 5
+            "Pink Concrete",        // 6
+            "Gray Concrete",        // 7
+            "Silver Concrete",      // 8
+            "Cyan Concrete",        // 9
+            "Purple Concrete",      // 10
+            "Blue Concrete",        // 11
+            "Brown Concrete",       // 12
+            "Green Concrete",       // 13
+            "Red Concrete",         // 14
+            "Black Concrete"        // 15
+    };
 
     public BlockConcrete() {
         this(0);
@@ -33,7 +51,7 @@ public class BlockConcrete extends BlockSolid {
 
     @Override
     public String getName() {
-        return "Concrete";
+        return CONCRETE_NAMES[getDamage() & 0x0f];
     }
 
     @Override
@@ -41,8 +59,8 @@ public class BlockConcrete extends BlockSolid {
         return ItemTool.TYPE_PICKAXE;
     }
 
-    @Override
+    /*@Override
     public Item[] getDrops(Item item) {
         return item.getTier() >= ItemTool.TIER_WOODEN ? new Item[]{toItem()} : new Item[0];
-    }
+    }*/
 }
