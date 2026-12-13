@@ -35,6 +35,7 @@ hs_err_pid*
 # Generated files
 banned-ips.json
 banned-players.json
+/recipes.json
 /nukkit.yml
 /sunday.yml
 ops.txt
