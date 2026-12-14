@@ -29,6 +29,7 @@
         <exec executable="mvnw.bat" osfamily="windows" failonerror="true" />
     </target>
 
+    <!-- 备份 -->
     <target name="backup">
         <copy todir="backup" overwrite="true">
             <fileset dir="src">
@@ -38,11 +39,17 @@
         </copy>
     </target>
 
+    <!-- 回滚 -->
     <target name="rollback">
         <delete dir="src"/>
         <sync todir="src">
             <fileset dir="backup"/>
         </sync>
+    </target>
+
+    <!-- 清理备份 -->
+    <target name="clean-backup">
+        <delete dir="backup" />
     </target>
 
 </project>

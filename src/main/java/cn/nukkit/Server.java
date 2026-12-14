@@ -253,15 +253,15 @@ public class Server {
                 }
             }
 
-            InputStream advacedConf = this.getClass().getClassLoader().getResourceAsStream("lang/" + language + "/nukkit.yml");
+            InputStream advancedConf = this.getClass().getClassLoader().getResourceAsStream("lang/" + language + "/nukkit.yml");
             InputStream sundayConf = this.getClass().getClassLoader().getResourceAsStream("lang/" + language + "/sunday.yml");
-            if (advacedConf == null && sundayConf == null) {
-                advacedConf = this.getClass().getClassLoader().getResourceAsStream("lang/" + fallback + "/nukkit.yml");
+            if (advancedConf == null && sundayConf == null) {
+                advancedConf = this.getClass().getClassLoader().getResourceAsStream("lang/" + fallback + "/nukkit.yml");
                 sundayConf = this.getClass().getClassLoader().getResourceAsStream("lang/" + fallback + "/sunday.yml");
             }
 
             try {
-                Utils.writeFile(this.dataPath + "nukkit.yml", advacedConf);
+                Utils.writeFile(this.dataPath + "nukkit.yml", advancedConf);
                 Utils.writeFile(this.dataPath + "sunday.yml", sundayConf);
             } catch (IOException e) {
                 throw new RuntimeException(e);
